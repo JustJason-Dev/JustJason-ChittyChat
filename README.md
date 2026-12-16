@@ -1,4 +1,4 @@
-# ChittyChat v0.3.28
+# ChittyChat v0.3.29
 Your voice. Your way. — JustJason Designs
 
 Early AAC prototype. Open this folder in VS Code, right-click index.html and choose Open with Live Server. No build step or dependencies. For GitHub Pages, upload the contents of this folder to a repository, then Settings > Pages > Deploy from a branch > main > / (root). On iPhone open the published URL in Safari and use Share > Add to Home Screen. On Android use Chrome's Install app or Add to Home screen option if available.
@@ -125,5 +125,8 @@ Aligned front and rear body highlights with the current silhouette; clipped high
 ### v0.3.27
 Separate native Settings close button from the opener; remove the Settings DOM before restoring the board and show a recovery message if rendering fails. Physical iPhone verification pending.
 
-## v0.3.28 — Installation
+## v0.3.29 — Installation
 Settings > Info > Install ChittyChat opens the native installation prompt where supported. On iOS Safari it displays manual Add to Home Screen instructions; websites cannot install automatically. Export a backup before moving from browser to standalone mode.
+
+## v0.3.29 — App icon
+Custom ChittyChat artwork for Apple home screens, Android, desktop and browser tabs. Existing installations may retain the previous icon. Export a backup before removing an installed app.
