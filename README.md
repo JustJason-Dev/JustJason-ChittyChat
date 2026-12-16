@@ -112,3 +112,6 @@ Refined neutral body illustration and tighter SVG framing without changing the c
 
 ### v0.3.23
 - Rear-facing body illustration on Backside of the body pages, preserving existing highlight regions and layout.
+
+### v0.3.24
+Aligned front and rear body highlights with the current silhouette; clipped highlights to the body outline.
