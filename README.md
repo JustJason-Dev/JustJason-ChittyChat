@@ -113,5 +113,8 @@ Refined neutral body illustration and tighter SVG framing without changing the c
 ### v0.3.23
 - Rear-facing body illustration on Backside of the body pages, preserving existing highlight regions and layout.
 
-### v0.3.24
+### v0.3.25
 Aligned front and rear body highlights with the current silhouette; clipped highlights to the body outline.
+
+### v0.3.25
+- Mobile settings close button stays above scrolling content and exits Settings in one tap, including from the page editor (unsaved editor changes are discarded).
