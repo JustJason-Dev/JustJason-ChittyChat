@@ -105,3 +105,5 @@ body>main{position:relative;z-index:0;min-width:0}body>nav{position:relative;z-i
 
 /* Separate native close control; never reuse the settings opener. */
 nav #close-settings{margin-left:auto;flex:0 0 48px;min-width:48px;min-height:48px;font-size:22px;touch-action:manipulation;position:relative;z-index:2;border-radius:18px}nav #close-settings[hidden],nav #gear[hidden]{display:none!important}
+
+.install-panel{border:1px solid currentColor;border-radius:20px;padding:14px;margin:12px 0;display:grid;gap:8px}.install-panel button{min-height:48px;border-radius:16px;font-weight:700}.install-panel p{margin:0;line-height:1.5;overflow-wrap:anywhere}
