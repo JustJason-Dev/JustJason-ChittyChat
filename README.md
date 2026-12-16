@@ -121,3 +121,6 @@ Aligned front and rear body highlights with the current silhouette; clipped high
 
 ### v0.3.26
 - Separate Settings close action with explicit touch handling and duplicate click suppression for mobile Safari.
+
+### v0.3.27
+Separate native Settings close button from the opener; remove the Settings DOM before restoring the board and show a recovery message if rendering fails. Physical iPhone verification pending.
