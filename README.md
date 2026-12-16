@@ -102,3 +102,7 @@ Custom pages can inherit the global background or use a solid color, built-in pa
 
 ### Unified communication label outlines (0.3.19)
 All visible communication labels on default and custom boards, body boards and page previews share the selected outline color and thickness. Image-only buttons and navigation controls are unchanged.
+
+## v0.3.20
+- Preserve inherited tie-dye backgrounds for legacy page settings.
+- Refresh deployment cache and prefer live navigation when online.
