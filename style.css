@@ -113,3 +113,10 @@ nav #close-settings{margin-left:auto;flex:0 0 48px;min-width:48px;min-height:48p
   body { padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 12px); }
   body > nav, body:has(main.settings) > nav { padding-bottom: 6px; }
 }
+
+/* Paint the standalone iOS status area while keeping controls in the safe area. */
+html { background-color: #6354bd; }
+@media (display-mode: standalone) {
+  body { padding-top: env(safe-area-inset-top, 0px); }
+  body::before { top: 0; bottom: 0; }
+}
