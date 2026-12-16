@@ -91,3 +91,7 @@ body[data-photo-label-style="outline"] :is(.board,.editor-preview) button .commu
 body[data-photo-label-style="block"] :is(.board,.editor-preview) button .communication-label {
   -webkit-text-stroke:0; text-shadow:none; paint-order:normal;
 }
+
+/* Dedicated viewport background. */
+body{isolation:isolate;background:none!important;}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-color:var(--active-background-color,var(--bg,#f4f3fb));background-image:var(--active-background-image,none);background-position:center;background-size:cover;background-repeat:no-repeat;}
