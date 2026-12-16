@@ -118,3 +118,6 @@ Aligned front and rear body highlights with the current silhouette; clipped high
 
 ### v0.3.25
 - Mobile settings close button stays above scrolling content and exits Settings in one tap, including from the page editor (unsaved editor changes are discarded).
+
+### v0.3.26
+- Separate Settings close action with explicit touch handling and duplicate click suppression for mobile Safari.
