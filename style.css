@@ -133,3 +133,8 @@ body::before { display:none; }
 html { background-color:var(--canvas-color,#f4f3fb); background-image:var(--canvas-image,none); }
 body { background-color:var(--active-background-color,var(--bg,#f4f3fb))!important; background-image:var(--active-background-image,none)!important; background-size:cover!important; background-position:center!important; background-repeat:no-repeat!important; }
 body::before { display:none!important; }
+
+/* Extra top clearance for touch devices; preserve bottom navigation. */
+@media (hover: none) and (pointer: coarse) {
+  body { padding-top: calc(env(safe-area-inset-top, 0px) + 8px); }
+}
