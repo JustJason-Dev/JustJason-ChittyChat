@@ -115,8 +115,21 @@ nav #close-settings{margin-left:auto;flex:0 0 48px;min-width:48px;min-height:48p
 }
 
 /* Paint the standalone iOS status area while keeping controls in the safe area. */
-html { background-color: #6354bd; }
+html { background-color: var(--canvas-color,#f4f3fb); }
 @media (display-mode: standalone) {
   body { padding-top: env(safe-area-inset-top, 0px); }
   body::before { top: 0; bottom: 0; }
 }
+
+/* Paint the root canvas itself, including the iOS status safe area. */
+html { background-image:var(--canvas-image,none); background-size:cover; background-position:center; background-repeat:no-repeat; }
+body::before { display:none; }
+@media (display-mode: standalone) {
+  html { min-height:100%; }
+  body { padding-top:env(safe-area-inset-top,0px); }
+}
+
+/* Paint the actual body as well as the root so WebKit can sample the page backdrop. */
+html { background-color:var(--canvas-color,#f4f3fb); background-image:var(--canvas-image,none); }
+body { background-color:var(--active-background-color,var(--bg,#f4f3fb))!important; background-image:var(--active-background-image,none)!important; background-size:cover!important; background-position:center!important; background-repeat:no-repeat!important; }
+body::before { display:none!important; }

@@ -1,4 +1,4 @@
-# ChittyChat v0.3.32
+# ChittyChat v0.3.34
 Your voice. Your way. — JustJason Designs
 
 Early AAC prototype. Open this folder in VS Code, right-click index.html and choose Open with Live Server. No build step or dependencies. For GitHub Pages, upload the contents of this folder to a repository, then Settings > Pages > Deploy from a branch > main > / (root). On iPhone open the published URL in Safari and use Share > Add to Home Screen. On Android use Chrome's Install app or Add to Home screen option if available.
@@ -140,3 +140,9 @@ Mobile touch devices reserve the system bottom safe area plus 12px, keeping navi
 
 ### v0.3.32 — iOS status bar background
 - Enables translucent standalone iOS status bar and paints the theme behind it, retaining safe-area padding and bottom gesture clearance.
+
+## v0.3.33
+Paint the active background on the root canvas rather than a body pseudo-element; remove fixed purple browser theme tint. Preserve safe-area control spacing. Requires physical iOS verification.
+
+## v0.3.34
+Paint the theme on both the root and body for iOS status-area compositing. Native iOS status-bar blur may remain; device verification required.
