@@ -34,5 +34,71 @@ Updated Info tab developer credit and added the kindness.exe Project dedication.
 ### Built-in icons
 Choose from 71 offline PNG icons in the button editor. Search or filter by category. Icons are rendered from Google Noto Color Emoji (SIL Open Font License 1.1; see assets/communication/LICENSE.txt).
 
-## v0.2.10
+## v0.3.0
 Updated developer credit to JustJason with a GitHub profile link.
+
+## v0.3.0
+Backup and recovery in Settings → Pages; revision-aware local and IndexedDB saves; previous snapshots; persistent storage request; complete-release offline caching. Export backups regularly. Browser storage is not guaranteed permanent. Close all app tabs to activate updates.
+
+## 0.3.0
+Adds five button sizes, optional Back navigation, body highlights, nine themes, shape-trace protection, page ordering and grid-span button layout editing. Trace protection is an accidental-access deterrent, not authentication. Layouts adapt to screen size. Device testing required.
+
+## v0.3.1
+- Replaced four geometric tie-dye backgrounds with original textured fabric-style artwork, cached for offline use.
+
+## v0.3.2
+Five button size presets in Appearance, from Extra Small to Extra Large; each adjusts grid density and text size. Removed duplicate size selector.
+
+## v0.3.3
+Added Extra Extra Small (14 px text, denser grid). Existing preset values remain unchanged.
+
+## v0.3.4
+Move locked and custom buttons directly in the page editor using drag handles or arrows. Save applies the order; Cancel discards draft ordering.
+
+## v0.3.5
+Aligned the Show Back Button checkbox directly beside its clickable label in Appearance.
+
+## v0.3.6
+- Replaced the native theme dropdown with an expandable, full-width theme list that scrolls with Settings on mobile.
+
+## v0.3.8
+- Full-photo button labels use contrasting text outlines instead of solid background blocks.
+
+### v0.3.8
+- Compact grouped theme picker with four tie-dye previews.
+- Bounded settings scrolling and thinner contrast-aware photo label outlines.
+
+## v0.3.9
+- Added Settings → Appearance → Photo button text style: Outlined text or Block background. The preference is saved with other settings and included in backups.
+
+## v0.3.10
+- Outlined photo button labels use extra-bold lettering by default, retaining the thin contrasting outline. Block-backed labels are unchanged.
+
+## v0.3.11
+- Move photo label style to prominent radio controls immediately below button size preset. Existing preferences preserved.
+
+## v0.3.12
+- Remove the background-clearing step after selecting a theme; reapply appearance immediately.
+- Improve visibility of tie-dye textures and show selection confirmation.
+- Refresh versioned offline assets.
+
+## v0.3.13
+- Rounded settings panels, tabs, controls, editor surfaces and protection dialog. Communication layout and saved preferences unchanged.
+
+## v0.3.14
+- Optional Settings Protector under Appearance; enabled by default. Reset protection remains mandatory.
+
+## v0.3.15
+- Added five saved photo outline thickness levels with previews. The controls appear only in outlined text mode. Existing configurations default to Thin.
+
+## v0.3.19
+- Added a saved custom photo outline color and automatic contrast option, visible only in outlined text mode.
+
+### Global text outlines (0.3.19)
+Outline color and thickness apply to all visible communication labels, including default, custom, added, and body-part buttons. Image-only buttons remain unchanged. Block mode retains the solid backing for full-photo labels.
+
+### Individual page backgrounds (0.3.19)
+Custom pages can inherit the global background or use a solid color, built-in pattern, tie-dye image, or uploaded photo. Edit the page in Settings → Pages and save. Backgrounds are stored with the page and included in exported backups.
+
+### Unified communication label outlines (0.3.19)
+All visible communication labels on default and custom boards, body boards and page previews share the selected outline color and thickness. Image-only buttons and navigation controls are unchanged.

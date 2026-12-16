@@ -1,1 +1,1 @@
-render();
+restoreStorage().then(()=>render());
