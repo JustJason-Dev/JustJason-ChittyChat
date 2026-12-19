@@ -1,5 +1,5 @@
 const sizeNames=['Extra Extra Small','Extra Small','Small','Medium','Large','Extra Large'];
-Object.assign(defaults,{buttonSize:2,showBack:false,pageOrder:[],buttonLayouts:{}});settings={...defaults,...settings};
+Object.assign(defaults,{buttonSize:2,showBack:false,pageOrder:[],buttonLayouts:{},pageSizeLocks:{}});settings={...defaults,...settings};
 let backAdvance=null;
 const newThemes={midnight:['Midnight Blue','#101827','#23334c','#eef5ff','#86baff'],ember:['Dark Ember','#241410','#47271e','#fff0dc','#ff9c58'],amethyst:['Dark Amethyst','#21152e','#39274e','#f5eaff','#c3a0ff'],jade:['Dark Jade','#10251e','#234438','#e4fff1','#73dfad'],graphite:['Graphite','#191b20','#333740','#f6f7fa','#b8c8ed'],rainbow:['Rainbow Tie-Dye','#e9dfff','#fff8ff','#30203f','#7140a0',`url("${new URL("assets/backgrounds/tiedye-rainbow.jpg",document.baseURI).href}")`],cosmic:['Cosmic Tie-Dye','#17112d','#302449','#fff3ff','#cda6ff',`url("${new URL("assets/backgrounds/tiedye-cosmic.jpg",document.baseURI).href}")`],citrus:['Citrus Tie-Dye','#ffe5a8','#fff8e7','#462510','#b94a17',`url("${new URL("assets/backgrounds/tiedye-citrus.jpg",document.baseURI).href}")`],lagoon:['Lagoon Tie-Dye','#b5eee7','#eafffa','#123b46','#176b80',`url("${new URL("assets/backgrounds/tiedye-lagoon.jpg",document.baseURI).href}")`]};
 const themeStyle=el('style');themeStyle.textContent=Object.entries(newThemes).map(([k,[n,b,t,i,a]])=>`body[data-theme=${k}]{--bg:${b};--tile:${t};--ink:${i};--accent:${a};--edge:${a};--on:${['midnight','ember','amethyst','jade','graphite','cosmic'].includes(k)?'#151520':'#fff'}}`).join('\n');document.head.append(themeStyle);
@@ -25,10 +25,10 @@ function editorLayout(p,host){
  const mainCSS=getComputedStyle(main);
  const width=main.clientWidth-parseFloat(mainCSS.paddingLeft)-parseFloat(mainCSS.paddingRight);
  const height=main.clientHeight-parseFloat(mainCSS.paddingTop)-3;
- const {cols,rows,size}=boardDimensions(width,height);
+ const {cols,rows,size}=boardDimensions(width,height,key,Object.prototype.hasOwnProperty.call(p,"_sizeLock")?p._sizeLock:pageSizeLock(key));
  const gap=8, scale=Math.min(1,grid.clientWidth/Math.max(1,width)), row=(height-gap*(rows-1))/rows*scale;
  grid.style.gridTemplateColumns=`repeat(${cols},minmax(0,1fr))`;grid.style.gridAutoRows=`${Math.max(1,row)}px`;
- host.insertBefore(el('p',`Appearance preset: ${['XXS','XS','S','M','L','XL'][size]} · ${cols} columns × ${rows} rows per screen`),grid);
+ host.insertBefore(el('p',`${(Object.prototype.hasOwnProperty.call(p,"_sizeLock")?p._sizeLock:pageSizeLock(key))?"Locked":"Appearance"} preset: ${['XXS','XS','S','M','L','XL'][size]} · ${cols} columns × ${rows} rows per screen`),grid);
  function place(){const tiles=Array.from(grid.children);const groups=packBoard(tiles,cols,rows);groups.forEach((group,n)=>group.forEach(({i,x,y,w,h})=>{tiles[i].style.gridColumn=`${x+1} / span ${w}`;tiles[i].style.gridRow=`${n*rows+y+1} / span ${h}`;}));}
 
  function move(from,to){if(from===to||to<0||to>=ids.length)return;ids.splice(to,0,ids.splice(from,1)[0]);layout.order=ids;editorLayout(p,host)}
@@ -41,10 +41,19 @@ function editorLayout(p,host){
   let drag=null;
   const clamp=(n,max)=>Math.max(1,Math.min(4,max,n));
   function setSpan(w,h){layout.spans[id]=[w,h];tile.dataset.w=w;tile.dataset.h=h;place();}
-  resize.onpointerdown=e=>{if(e.button!==0||drag)return;e.preventDefault();const css=getComputedStyle(grid),gap=parseFloat(css.columnGap)||0,rowGap=parseFloat(css.rowGap)||0;drag={id:e.pointerId,x:e.clientX,y:e.clientY,span:[Math.min(cols,Number(tile.dataset.w)||1),Math.min(rows,Number(tile.dataset.h)||1)],unit:(grid.clientWidth+gap)/cols,row:(parseFloat(css.gridAutoRows)||72)+rowGap};resize.setPointerCapture(e.pointerId);};
-  resize.onpointermove=e=>{if(!drag||e.pointerId!==drag.id)return;setSpan(clamp(drag.span[0]+Math.round((e.clientX-drag.x)/drag.unit),cols),clamp(drag.span[1]+Math.round((e.clientY-drag.y)/drag.row),rows));};
-  resize.onpointerup=e=>{if(!drag||e.pointerId!==drag.id)return;drag=null;};
-  resize.onpointercancel=resize.onlostpointercapture=e=>{if(!drag||e.pointerId!==drag.id)return;setSpan(...drag.span);drag=null;};
+  function updateDrag(e){
+   if(!drag||e.pointerId!==drag.id)return;
+   e.preventDefault();
+   const rect=grid.getBoundingClientRect();
+   const dx=e.clientX-rect.left-drag.x,dy=e.clientY-rect.top-drag.y;
+   const w=clamp(drag.span[0]+Math.round(dx/drag.unit),cols),h=clamp(drag.span[1]+Math.round(dy/drag.row),rows);
+   if(w!==Number(tile.dataset.w)||h!==Number(tile.dataset.h))setSpan(w,h);
+  }
+  function finishDrag(e,commit){if(!drag||e.pointerId!==drag.id)return;if(commit)updateDrag(e);drag=null;grid.classList.remove('resizing');if(resize.hasPointerCapture(e.pointerId))resize.releasePointerCapture(e.pointerId);}
+  resize.onpointerdown=e=>{if(e.button!==0||drag||grid.classList.contains('resizing'))return;e.preventDefault();e.stopPropagation();const css=getComputedStyle(grid),rect=grid.getBoundingClientRect(),gap=parseFloat(css.columnGap)||0,rowGap=parseFloat(css.rowGap)||0;const sx=rect.width/Math.max(1,grid.offsetWidth),sy=rect.height/Math.max(1,grid.offsetHeight);drag={id:e.pointerId,x:e.clientX-rect.left,y:e.clientY-rect.top,span:[Math.min(cols,Number(tile.dataset.w)||1),Math.min(rows,Number(tile.dataset.h)||1)],unit:Math.max(1,(grid.clientWidth+gap)/cols*sx),row:Math.max(1,((parseFloat(css.gridAutoRows)||72)+rowGap)*sy)};grid.classList.add('resizing');resize.setPointerCapture(e.pointerId);};
+  resize.onpointermove=updateDrag;
+  resize.onpointerup=e=>finishDrag(e,true);
+  resize.onpointercancel=resize.onlostpointercapture=e=>finishDrag(e,false);
   resize.onkeydown=e=>{if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key))return;e.preventDefault();const w=Math.min(cols,Number(tile.dataset.w)||1),h=Math.min(rows,Number(tile.dataset.h)||1);setSpan(clamp(w+(e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0),cols),clamp(h+(e.key==='ArrowDown'?1:e.key==='ArrowUp'?-1:0),rows));};
   tile.append(resize);
   const controls=el('div');for(const [d,label] of [[-1,'←'],[1,'→']]){const b=button(label,()=>move(i,i+d));b.disabled=i+d<0||i+d>=ids.length;b.setAttribute('aria-label','Move '+labels[Number(id)]+(d<0?' earlier':' later'));controls.append(b)}
@@ -54,7 +63,7 @@ function editorLayout(p,host){
   handle.onpointercancel=()=>tile.classList.remove('moving');
  }
  place();
- const observer=new ResizeObserver(()=>{if(!grid.isConnected){observer.disconnect();return;}if(Math.abs(main.clientWidth-parseFloat(getComputedStyle(main).paddingLeft)-parseFloat(getComputedStyle(main).paddingRight)-width)>1||Math.abs(main.clientHeight-parseFloat(getComputedStyle(main).paddingTop)-3-height)>1){observer.disconnect();editorLayout(p,host);}});observer.observe(main);
+ const observer=new ResizeObserver(()=>{if(!grid.isConnected){observer.disconnect();return;}if(grid.classList.contains("resizing"))return;if(Math.abs(main.clientWidth-parseFloat(getComputedStyle(main).paddingLeft)-parseFloat(getComputedStyle(main).paddingRight)-width)>1||Math.abs(main.clientHeight-parseFloat(getComputedStyle(main).paddingTop)-3-height)>1){observer.disconnect();editorLayout(p,host);}});observer.observe(main);
 }
 function editorRemoveLayout(p,index){const l=p._layout;if(!l)return;const n=(p.defaultName?vocabulary[p.defaultName].length:0)+index;const remap=k=>String(Number(k)-(Number(k)>n?1:0));l.order=l.order.filter(k=>Number(k)!==n).map(remap);l.spans=Object.fromEntries(Object.entries(l.spans||{}).filter(([k])=>Number(k)!==n).map(([k,v])=>[remap(k),v]));}
 
