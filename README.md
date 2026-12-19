@@ -192,3 +192,6 @@ Custom and default buttons share drag-to-resize handles in the page editor. Arro
 
 ## v0.3.50
 Free grid placement with visible empty slots and saved positions.
+
+## v0.3.51
+- Optional top Alert button in Accessibility with five offline synthesized sounds and preview. Disabled by default; local audio only.
