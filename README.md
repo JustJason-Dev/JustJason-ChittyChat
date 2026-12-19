@@ -277,3 +277,6 @@ Removed Lava Lamp from A Little Joy. Magic Touch and all other activities remain
 
 ### 0.3.77
 - Pop It Fidget reserves an additional 5px of total clearance in both dimensions to prevent clipping while preserving circular bubbles and responsive layout.
+
+### v0.3.78
+- Pop It measures the actual activity stage, fits 48 circular bubbles with 10px clearance on every edge, and recalculates on resize without resetting popped states.
