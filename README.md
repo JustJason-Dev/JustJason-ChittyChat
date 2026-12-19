@@ -238,3 +238,6 @@ Dancing Chitty uses the full available activity area with a compact top title an
 
 ## v0.3.65
 - Pop It Fidget uses a continuous rainbow tie-dye texture instead of colored stripes. Popped states and sounds are unchanged.
+
+### v0.3.66
+Visual sketch controls, short activity instructions, varied magic colors and dispersal, and deformable, splitting lava.
