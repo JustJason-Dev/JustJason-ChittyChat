@@ -1,4 +1,4 @@
-# ChittyChat v0.3.48
+# ChittyChat v0.3.50
 Your voice. Your way. — JustJason Designs
 
 Early AAC prototype. Open this folder in VS Code, right-click index.html and choose Open with Live Server. No build step or dependencies. For GitHub Pages, upload the contents of this folder to a repository, then Settings > Pages > Deploy from a branch > main > / (root). On iPhone open the published URL in Safari and use Share > Add to Home Screen. On Android use Chrome's Install app or Add to Home screen option if available.
@@ -186,3 +186,9 @@ Custom and default buttons share drag-to-resize handles in the page editor. Arro
 
 ## v0.3.48
 - Finger-aligned resize indicator and synchronous release cleanup. Grid sizes snap to valid cells.
+
+## v0.3.49
+- Use the shared page layout editor in the organization panel; retain the last displayed default-page resize on release. Organization changes save automatically; individual page edits use Save.
+
+## v0.3.50
+Free grid placement with visible empty slots and saved positions.
