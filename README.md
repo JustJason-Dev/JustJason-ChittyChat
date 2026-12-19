@@ -244,3 +244,8 @@ Visual sketch controls, short activity instructions, varied magic colors and dis
 
 ### v0.3.67
 Removed Lava Lamp from A Little Joy. Magic Touch and all other activities remain available.
+
+
+### v0.3.68
+- Renamed A Little Joy to Activities and moved Info to the final Settings tab.
+- Placed Pages & Buttons before Voice.
