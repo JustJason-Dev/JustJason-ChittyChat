@@ -214,3 +214,15 @@ Bubble speed and movement, spoken surprises, touch-origin confetti, and articula
 
 ### v0.3.57
 Expanded confetti and paint canvases, varied rounded paint splatters, and spoken Kindness Corner phrases. Recorded duck audio remains unavailable; existing sound retained.
+
+### v0.3.58
+Removed Silly Surprise from A Little Joy and optional page navigation. Previously enabled Silly Surprise pages are ignored; other activities and settings are preserved.
+
+### v0.3.59
+Removed Bubble Break speed selectors. Bubbles drift across the expanded playfield with varied velocities and gentle direction changes, respecting activity animation and reduced-motion preferences.
+
+### v0.3.60
+Removed Emotional Support Duck from A Little Joy and page navigation. Other activities are unchanged.
+
+### v0.3.61
+- Added optional Sketch Pad and Pop It Fidget pages with offline drawing and varied soft pop sounds.
