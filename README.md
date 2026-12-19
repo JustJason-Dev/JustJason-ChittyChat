@@ -311,3 +311,6 @@ Consolidated Backup into Profiles. Individual and collection JSON file export/im
 
 ### v0.3.88
 - Saved profiles now appear above creation, import and backup controls in Settings.
+
+### v0.3.89
+Consolidated profile transfers into Import and Export flows with profile selection, all-profile backups, file and JSON clipboard options, and confirmation for replacement.
