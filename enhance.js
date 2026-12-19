@@ -20,12 +20,17 @@ function editorLayout(p,host){
  const labels=[...locked.map(x=>x[1]),...p.buttons.map(b=>b.label)];
  const layout=p._layout||(p._layout=JSON.parse(JSON.stringify(settings.buttonLayouts[key]||{order:[],spans:{}})));
  const ids=ordered(labels.map((_,i)=>String(i)),layout.order);layout.order=ids;
- host.replaceChildren();host.append(el('h2','Move buttons'),el('p','Drag the move handle onto another button, or use the arrows. Locked buttons can move but cannot be deleted. Save the page to apply changes.'));
+ host.replaceChildren();host.append(el('h2','Move and resize buttons'),el('p','Choose width and height for any button, including locked buttons. Save the page to apply changes.'));
  const grid=el('div');grid.className='layout-grid editor-move-grid';host.append(grid);
  function move(from,to){if(from===to||to<0||to>=ids.length)return;ids.splice(to,0,ids.splice(from,1)[0]);layout.order=ids;editorLayout(p,host)}
  for(const [i,id] of ids.entries()){
   const tile=el('div');tile.className='layout-tile';tile.dataset.moveIndex=i;
   tile.append(el('strong',labels[Number(id)]+(Number(id)<locked.length?' 🔒':'')));
+  layout.spans ||= {}; const span=layout.spans[id]||[1,1];
+  tile.style.gridColumn='span '+span[0];tile.style.gridRow='span '+span[1];
+  const sizes=el('div');sizes.className='editor-size-controls';
+  for(const [axis,name] of [[0,'Width'],[1,'Height']]){const label=el('label',name);const select=el('select');select.setAttribute('aria-label',name+' of '+labels[Number(id)]);for(let n=1;n<=4;n++){const option=el('option',String(n));option.value=n;select.append(option)}select.value=span[axis];select.onchange=()=>{const next=[...span];next[axis]=Number(select.value);layout.spans[id]=next;editorLayout(p,host)};label.append(select);sizes.append(label)}
+  sizes.append(button('Reset size',()=>{delete layout.spans[id];editorLayout(p,host)}));tile.append(sizes);
   const controls=el('div');for(const [d,label] of [[-1,'←'],[1,'→']]){const b=button(label,()=>move(i,i+d));b.disabled=i+d<0||i+d>=ids.length;b.setAttribute('aria-label','Move '+labels[Number(id)]+(d<0?' earlier':' later'));controls.append(b)}
   const handle=button('↕ Move',()=>{});handle.className='move-handle';handle.setAttribute('aria-label','Drag to move '+labels[Number(id)]);controls.append(handle);tile.append(controls);grid.append(tile);
   handle.onpointerdown=e=>{if(e.button!==0)return;e.preventDefault();handle.setPointerCapture(e.pointerId);tile.classList.add('moving');};
