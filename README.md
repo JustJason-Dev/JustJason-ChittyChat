@@ -267,3 +267,6 @@ Removed Lava Lamp from A Little Joy. Magic Touch and all other activities remain
 
 ### 0.3.74
 - Both page layout editors use one bottom-left drag handle with a floating preview; the bottom-right resize handle remains. Drops snap to available grid cells.
+
+### 0.3.75
+- Added Letters & Numbers, a toggleable default communication page with 36 locked, movable and resizable character buttons. Uses existing speech settings and pagination; characters remain visible in every display mode.
