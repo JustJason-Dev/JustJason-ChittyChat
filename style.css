@@ -234,3 +234,4 @@ main.settings .settings-tabs button span:last-child{display:flex;align-items:cen
     }
   }
 }
+.joy-area{display:flex;flex-direction:column;align-items:stretch;gap:8px;min-height:0;height:100%;text-align:center;padding:8px;box-sizing:border-box}.joy-area h2,.joy-area p{margin:0;flex-shrink:0}.joy-stage{display:flex;flex:1;min-height:0;align-items:center;justify-content:center;position:relative;flex-direction:column;gap:6px}.joy-stage .joy-tile{font-size:clamp(36px,15vmin,100px);min-height:0;max-height:100%;width:100%;flex:1}.joy-stage.joy-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));width:100%}.joy-grid .joy-tile{height:100%;font-size:clamp(20px,7vmin,48px);padding:0}.joy-confetti{font-size:clamp(18px,5vmin,40px)}.joy-preview{height:380px;max-width:100%;border:1px solid var(--edge);border-radius:12px}.joy-area>button{flex-shrink:0}.joy-area p{overflow-wrap:anywhere}
