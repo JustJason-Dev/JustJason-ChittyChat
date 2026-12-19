@@ -180,3 +180,9 @@ body { min-height:0; }
 .editor-size-controls label{display:flex;flex-direction:column;font-size:12px;gap:2px}
 .editor-size-controls select{width:100%;min-width:0;padding:3px;min-height:32px}
 .editor-size-controls button{min-height:32px}
+
+/* Page editor: shared drag resize interaction for all button types. */
+.editor-move-grid{grid-auto-rows:100px}
+.editor-move-grid .layout-tile{overflow:hidden;padding-bottom:32px}
+.editor-move-grid .resize-handle{min-width:32px;min-height:32px;z-index:2;touch-action:none}
+.editor-move-grid .move-handle{touch-action:none}

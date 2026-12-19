@@ -20,7 +20,7 @@ function editorLayout(p,host){
  const labels=[...locked.map(x=>x[1]),...p.buttons.map(b=>b.label)];
  const layout=p._layout||(p._layout=JSON.parse(JSON.stringify(settings.buttonLayouts[key]||{order:[],spans:{}})));
  const ids=ordered(labels.map((_,i)=>String(i)),layout.order);layout.order=ids;
- host.replaceChildren();host.append(el('h2','Move and resize buttons'),el('p','Choose width and height for any button, including locked buttons. Save the page to apply changes.'));
+ host.replaceChildren();host.append(el('h2','Move and resize buttons'),el('p','Drag the lower-right corner of any button to resize it, or use the Move handle to reorder. Save the page to apply changes.'));
  const grid=el('div');grid.className='layout-grid editor-move-grid';host.append(grid);
  function move(from,to){if(from===to||to<0||to>=ids.length)return;ids.splice(to,0,ids.splice(from,1)[0]);layout.order=ids;editorLayout(p,host)}
  for(const [i,id] of ids.entries()){
@@ -28,11 +28,18 @@ function editorLayout(p,host){
   tile.append(el('strong',labels[Number(id)]+(Number(id)<locked.length?' 🔒':'')));
   layout.spans ||= {}; const span=layout.spans[id]||[1,1];
   tile.style.gridColumn='span '+span[0];tile.style.gridRow='span '+span[1];
-  const sizes=el('div');sizes.className='editor-size-controls';
-  for(const [axis,name] of [[0,'Width'],[1,'Height']]){const label=el('label',name);const select=el('select');select.setAttribute('aria-label',name+' of '+labels[Number(id)]);for(let n=1;n<=4;n++){const option=el('option',String(n));option.value=n;select.append(option)}select.value=span[axis];select.onchange=()=>{const next=[...span];next[axis]=Number(select.value);layout.spans[id]=next;editorLayout(p,host)};label.append(select);sizes.append(label)}
-  sizes.append(button('Reset size',()=>{delete layout.spans[id];editorLayout(p,host)}));tile.append(sizes);
+  const resize=button('↘',()=>{});resize.className='resize-handle';resize.setAttribute('aria-label','Resize '+labels[Number(id)]+' using arrow keys or drag');
+  let drag=null;
+  const clamp=n=>Math.max(1,Math.min(4,n));
+  function setSpan(w,h){layout.spans[id]=[w,h];tile.style.gridColumn='span '+w;tile.style.gridRow='span '+h;}
+  resize.onpointerdown=e=>{if(e.button!==0||drag)return;e.preventDefault();const css=getComputedStyle(grid),gap=parseFloat(css.columnGap)||0,rowGap=parseFloat(css.rowGap)||0;drag={id:e.pointerId,x:e.clientX,y:e.clientY,span:[...(layout.spans[id]||[1,1])],unit:(grid.clientWidth+gap)/4,row:(parseFloat(css.gridAutoRows)||72)+rowGap};resize.setPointerCapture(e.pointerId);};
+  resize.onpointermove=e=>{if(!drag||e.pointerId!==drag.id)return;setSpan(clamp(drag.span[0]+Math.round((e.clientX-drag.x)/drag.unit)),clamp(drag.span[1]+Math.round((e.clientY-drag.y)/drag.row)));};
+  resize.onpointerup=e=>{if(!drag||e.pointerId!==drag.id)return;drag=null;};
+  resize.onpointercancel=resize.onlostpointercapture=e=>{if(!drag||e.pointerId!==drag.id)return;setSpan(...drag.span);drag=null;};
+  resize.onkeydown=e=>{if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key))return;e.preventDefault();const [w,h]=layout.spans[id]||[1,1];setSpan(clamp(w+(e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0)),clamp(h+(e.key==='ArrowDown'?1:e.key==='ArrowUp'?-1:0)));};
+  tile.append(resize);
   const controls=el('div');for(const [d,label] of [[-1,'←'],[1,'→']]){const b=button(label,()=>move(i,i+d));b.disabled=i+d<0||i+d>=ids.length;b.setAttribute('aria-label','Move '+labels[Number(id)]+(d<0?' earlier':' later'));controls.append(b)}
-  const handle=button('↕ Move',()=>{});handle.className='move-handle';handle.setAttribute('aria-label','Drag to move '+labels[Number(id)]);controls.append(handle);tile.append(controls);grid.append(tile);
+  const handle=button('↕ Move',()=>{});handle.className='move-handle';handle.setAttribute('aria-label','Drag to move '+labels[Number(id)]);controls.append(handle);const reset=button('↺',()=>{delete layout.spans[id];editorLayout(p,host)});reset.setAttribute('aria-label','Reset size of '+labels[Number(id)]);controls.append(reset);tile.append(controls);grid.append(tile);
   handle.onpointerdown=e=>{if(e.button!==0)return;e.preventDefault();handle.setPointerCapture(e.pointerId);tile.classList.add('moving');};
   handle.onpointerup=e=>{tile.classList.remove('moving');const target=document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-move-index]');if(target&&grid.contains(target))move(i,Number(target.dataset.moveIndex));};
   handle.onpointercancel=()=>tile.classList.remove('moving');
