@@ -274,3 +274,6 @@ Removed Lava Lamp from A Little Joy. Magic Touch and all other activities remain
 ### 0.3.76
 - Letters & Numbers speaks lowercase letter input to avoid capital announcements; uppercase visual labels remain.
 - Dedicated top arrow cycles character subpages; main navigation moves between communication pages.
+
+### 0.3.77
+- Pop It Fidget reserves an additional 5px of total clearance in both dimensions to prevent clipping while preserving circular bubbles and responsive layout.
