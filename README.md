@@ -211,3 +211,6 @@ Expanded duck and kindness phrases, synthesized quack and pop sounds, floating b
 
 ## 0.3.56
 Bubble speed and movement, spoken surprises, touch-origin confetti, and articulated cat physics. Real duck recording pending; existing sound retained.
+
+### v0.3.57
+Expanded confetti and paint canvases, varied rounded paint splatters, and spoken Kindness Corner phrases. Recorded duck audio remains unavailable; existing sound retained.
