@@ -261,3 +261,6 @@ Removed Lava Lamp from A Little Joy. Magic Touch and all other activities remain
 
 ### v0.3.72
 - Recalculate editor grid geometry after attachment and viewport settling; observe both main and grid dimensions. Preserve saved placements and spans.
+
+### v0.3.73
+- Pop It adapts its grid to the activity viewport and keeps bubbles circular during rotation without resetting popped states.
