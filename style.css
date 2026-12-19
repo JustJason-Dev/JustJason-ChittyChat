@@ -221,3 +221,16 @@ main.settings .settings-tabs button span:last-child{display:flex;align-items:cen
 
 /* Optional local audible alert, below the existing safe area. */
 #alert-strip{flex:none;width:100%;padding:0 10px 3px;position:relative;z-index:1}#alert-strip[hidden],.alert-options[hidden]{display:none!important}#alert-button{width:100%;min-height:44px;padding:5px 12px;background:#b42335;color:#fff;border-color:#801626;font-size:18px;font-weight:800;touch-action:manipulation}#alert-button:focus-visible{outline:3px solid currentColor;outline-offset:2px}.alert-options{display:grid;gap:8px}
+
+/* Raise only the enabled alert; retain the status-bar inset and portrait fallback. */
+@media (hover:none) and (pointer:coarse) {
+  body:has(#alert-strip:not([hidden])) { padding-top:calc(env(safe-area-inset-top,0px) + 4px); }
+}
+@supports (-webkit-touch-callout:none) {
+  @media (orientation:portrait) {
+    body.ios-installed:has(#alert-strip:not([hidden])) { padding-top:max(56px,calc(env(safe-area-inset-top,0px) + 4px)); }
+    @media (display-mode:standalone) {
+      body:has(#alert-strip:not([hidden])) { padding-top:max(56px,calc(env(safe-area-inset-top,0px) + 4px)); }
+    }
+  }
+}

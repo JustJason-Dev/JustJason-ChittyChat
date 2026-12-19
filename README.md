@@ -195,3 +195,7 @@ Free grid placement with visible empty slots and saved positions.
 
 ## v0.3.51
 - Optional top Alert button in Accessibility with five offline synthesized sounds and preview. Disabled by default; local audio only.
+
+## v0.3.52
+- Raise the enabled Alert button by 4px on touch devices while retaining the safe-area inset and iOS portrait fallback.
+- Add five longer, more distinctive offline alert patterns, for ten choices total. Device volume and silent-mode behavior still apply.
