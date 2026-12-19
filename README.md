@@ -286,3 +286,9 @@ Removed Lava Lamp from A Little Joy. Magic Touch and all other activities remain
 
 ### v0.3.80
 Pop It: reclaimed surrounding frame space, removed clipping and eliminated the previous 24px sizing inset; circular responsive grid and popped states retained.
+
+### 0.3.81
+- Pop It: remove native button appearance and transparent border; paint tie-dye texture to the full circular border box without changing bubble dimensions.
+
+### 0.3.82
+- Custom pages use expandable cards with button counts, grouped appearance and layout controls, and separated deletion actions.
