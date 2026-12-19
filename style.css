@@ -186,3 +186,13 @@ body { min-height:0; }
 .editor-move-grid .layout-tile{overflow:hidden;padding-bottom:32px}
 .editor-move-grid .resize-handle{min-width:32px;min-height:32px;z-index:2;touch-action:none}
 .editor-move-grid .move-handle{touch-action:none}
+
+/* Preset-aware layout editor; actual screen packing is shared with communication board. */
+.editor-move-grid{gap:8px;grid-auto-flow:row;align-items:stretch}
+.editor-move-grid .layout-tile{padding:3px 3px 25px;min-height:0;display:flex;flex-direction:column;justify-content:center;text-align:center}
+.editor-move-grid .layout-tile strong{font-size:clamp(10px,2.5vw,15px);line-height:1.1;overflow:hidden}
+.editor-move-grid .layout-tile>div{position:absolute;left:1px;bottom:1px;display:flex;flex-wrap:wrap;max-width:calc(100% - 25px);gap:0}
+.editor-move-grid .layout-tile>div button{min-width:0;min-height:18px;padding:0 2px;margin:0;font-size:11px}
+.editor-move-grid .resize-handle{min-width:24px;min-height:24px;margin:0;padding:0}
+
+.editor-move-grid .layout-preview-image{max-width:75%;max-height:45%;object-fit:contain;min-height:0}
