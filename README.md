@@ -1,4 +1,4 @@
-# ChittyChat v0.3.50
+# ChittyChat v0.3.53
 Your voice. Your way. — JustJason Designs
 
 Early AAC prototype. Open this folder in VS Code, right-click index.html and choose Open with Live Server. No build step or dependencies. For GitHub Pages, upload the contents of this folder to a repository, then Settings > Pages > Deploy from a branch > main > / (root). On iPhone open the published URL in Safari and use Share > Add to Home Screen. On Android use Chrome's Install app or Add to Home screen option if available.
@@ -199,3 +199,6 @@ Free grid placement with visible empty slots and saved positions.
 ## v0.3.52
 - Raise the enabled Alert button by 4px on touch devices while retaining the safe-area inset and iOS portrait fallback.
 - Add five longer, more distinctive offline alert patterns, for ten choices total. Device volume and silent-mode behavior still apply.
+
+## v0.3.53 — About and beta disclaimer
+Updated the Info tab with the current beta-testing description and intended-use disclaimer. The From the Developer tribute and credit remain unchanged.
