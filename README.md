@@ -264,3 +264,6 @@ Removed Lava Lamp from A Little Joy. Magic Touch and all other activities remain
 
 ### v0.3.73
 - Pop It adapts its grid to the activity viewport and keeps bubbles circular during rotation without resetting popped states.
+
+### 0.3.74
+- Both page layout editors use one bottom-left drag handle with a floating preview; the bottom-right resize handle remains. Drops snap to available grid cells.

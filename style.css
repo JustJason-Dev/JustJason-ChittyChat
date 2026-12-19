@@ -472,3 +472,6 @@ main.settings .settings-tabs button span:last-child{display:flex;align-items:cen
 .joy-pop-grid .joy-pop-cell:nth-child(47){--pop-x:93.33333% !important;--pop-y:100.00000% !important}
 .joy-pop-grid .joy-pop-cell:nth-child(48){--pop-x:100.00000% !important;--pop-y:100.00000% !important}
 }
+
+/* Single drag handle for both page editors. */
+.editor-move-grid .layout-tile>.move-handle{position:absolute;left:0;bottom:0;width:32px;height:32px;min-width:32px;min-height:32px;margin:0;padding:0;font-size:22px;line-height:1;z-index:3;touch-action:none;user-select:none;-webkit-user-select:none;transform:none;transition:none;background:var(--accent);color:var(--on);cursor:grab;border-radius:9px}.editor-move-grid .move-handle:active{transform:none;cursor:grabbing}.move-ghost{position:fixed!important;z-index:99999;pointer-events:none;box-sizing:border-box;opacity:.9;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 6px 20px #0006;outline:3px solid var(--accent)}.move-ghost.invalid{opacity:.45}.move-ghost button{display:none}.move-ghost img{max-width:100%;max-height:60%}
