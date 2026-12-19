@@ -43,17 +43,17 @@ function editorLayout(p,host){
   function setSpan(w,h){layout.spans[id]=[w,h];tile.dataset.w=w;tile.dataset.h=h;place();}
   function updateDrag(e){
    if(!drag||e.pointerId!==drag.id)return;
-   e.preventDefault();
+   if(e.cancelable)e.preventDefault();
    const rect=grid.getBoundingClientRect();
-   const dx=e.clientX-rect.left-drag.x,dy=e.clientY-rect.top-drag.y;
-   const w=clamp(drag.span[0]+Math.round(dx/drag.unit),cols),h=clamp(drag.span[1]+Math.round(dy/drag.row),rows);
+   const x=e.clientX-rect.left,y=e.clientY-rect.top;
+   const w=clamp(Math.round((x-drag.left+drag.insetX+drag.gap)/drag.unit),cols),h=clamp(Math.round((y-drag.top+drag.insetY+drag.rowGap)/drag.row),rows);
    if(w!==Number(tile.dataset.w)||h!==Number(tile.dataset.h))setSpan(w,h);
+   drag.marker.style.left=e.clientX+'px';drag.marker.style.top=e.clientY+'px';
   }
-  function finishDrag(e,commit){if(!drag||e.pointerId!==drag.id)return;if(commit)updateDrag(e);drag=null;grid.classList.remove('resizing');if(resize.hasPointerCapture(e.pointerId))resize.releasePointerCapture(e.pointerId);}
-  resize.onpointerdown=e=>{if(e.button!==0||drag||grid.classList.contains('resizing'))return;e.preventDefault();e.stopPropagation();const css=getComputedStyle(grid),rect=grid.getBoundingClientRect(),gap=parseFloat(css.columnGap)||0,rowGap=parseFloat(css.rowGap)||0;const sx=rect.width/Math.max(1,grid.offsetWidth),sy=rect.height/Math.max(1,grid.offsetHeight);drag={id:e.pointerId,x:e.clientX-rect.left,y:e.clientY-rect.top,span:[Math.min(cols,Number(tile.dataset.w)||1),Math.min(rows,Number(tile.dataset.h)||1)],unit:Math.max(1,(grid.clientWidth+gap)/cols*sx),row:Math.max(1,((parseFloat(css.gridAutoRows)||72)+rowGap)*sy)};grid.classList.add('resizing');resize.setPointerCapture(e.pointerId);};
-  resize.onpointermove=updateDrag;
-  resize.onpointerup=e=>finishDrag(e,true);
-  resize.onpointercancel=resize.onlostpointercapture=e=>finishDrag(e,false);
+  function finishDrag(e,commit){if(!drag||e.pointerId!==drag.id)return;if(commit)updateDrag(e);const active=drag;drag=null;active.marker.remove();resize.classList.remove('dragging');grid.classList.remove('resizing');window.removeEventListener('pointermove',updateDrag,true);window.removeEventListener('pointerup',endDrag,true);window.removeEventListener('pointercancel',cancelDrag,true);window.removeEventListener('blur',blurDrag);if(resize.hasPointerCapture(e.pointerId))resize.releasePointerCapture(e.pointerId);}
+  const endDrag=e=>finishDrag(e,true),cancelDrag=e=>finishDrag(e,false),blurDrag=()=>{if(drag)finishDrag({pointerId:drag.id},false);};
+  resize.onpointerdown=e=>{if(e.button!==0||drag||grid.classList.contains('resizing'))return;e.preventDefault();e.stopPropagation();const css=getComputedStyle(grid),rect=grid.getBoundingClientRect(),tr=tile.getBoundingClientRect(),hr=resize.getBoundingClientRect(),sx=rect.width/Math.max(1,grid.offsetWidth),sy=rect.height/Math.max(1,grid.offsetHeight),gap=(parseFloat(css.columnGap)||0)*sx,rowGap=(parseFloat(css.rowGap)||0)*sy;const marker=el('span','↘');marker.className='resize-finger-marker';marker.setAttribute('aria-hidden','true');document.body.append(marker);drag={id:e.pointerId,left:tr.left-rect.left,top:tr.top-rect.top,insetX:tr.right-(hr.left+hr.width/2),insetY:tr.bottom-(hr.top+hr.height/2),gap,rowGap,unit:Math.max(1,(grid.clientWidth*sx+gap)/cols),row:Math.max(1,(parseFloat(css.gridAutoRows)||72)*sy+rowGap),marker};marker.style.left=e.clientX+'px';marker.style.top=e.clientY+'px';grid.classList.add('resizing');resize.classList.add('dragging');window.addEventListener('pointermove',updateDrag,{capture:true,passive:false});window.addEventListener('pointerup',endDrag,true);window.addEventListener('pointercancel',cancelDrag,true);window.addEventListener('blur',blurDrag);try{resize.setPointerCapture(e.pointerId);}catch(_){} };
+  resize.onlostpointercapture=cancelDrag;
   resize.onkeydown=e=>{if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key))return;e.preventDefault();const w=Math.min(cols,Number(tile.dataset.w)||1),h=Math.min(rows,Number(tile.dataset.h)||1);setSpan(clamp(w+(e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0),cols),clamp(h+(e.key==='ArrowDown'?1:e.key==='ArrowUp'?-1:0),rows));};
   tile.append(resize);
   const controls=el('div');for(const [d,label] of [[-1,'←'],[1,'→']]){const b=button(label,()=>move(i,i+d));b.disabled=i+d<0||i+d>=ids.length;b.setAttribute('aria-label','Move '+labels[Number(id)]+(d<0?' earlier':' later'));controls.append(b)}

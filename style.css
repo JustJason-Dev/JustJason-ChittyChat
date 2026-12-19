@@ -212,3 +212,7 @@ main.settings .settings-tabs button span:last-child{display:flex;align-items:cen
 .editor-move-grid .resize-handle::after{content:"";position:absolute;inset:-8px 0 0 -8px}
 .editor-move-grid .layout-tile>div{max-width:calc(100% - 33px)}
 .editor-move-grid.resizing{user-select:none;-webkit-user-select:none;overflow-anchor:none}
+
+/* Finger-aligned resize indicator; grid spans snap to valid cells. */
+.editor-move-grid .resize-handle.dragging{opacity:0}
+.resize-finger-marker{position:fixed;z-index:2147483647;pointer-events:none;transform:translate(-50%,-50%);width:32px;height:32px;display:grid;place-items:center;border-radius:9px;background:var(--accent);color:var(--on);font-size:20px;line-height:1;box-shadow:0 2px 5px #0005;transition:none}
