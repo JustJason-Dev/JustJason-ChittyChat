@@ -24,10 +24,10 @@ function editorLayout(p,host,key=p.defaultName||'custom:'+p.id,onCommit=null){
  const mainCSS=getComputedStyle(main);
  const width=main.clientWidth-parseFloat(mainCSS.paddingLeft)-parseFloat(mainCSS.paddingRight);
  const height=main.clientHeight-parseFloat(mainCSS.paddingTop)-3;
- const {cols,rows,size}=boardDimensions(width,height,key,Object.prototype.hasOwnProperty.call(p,"_sizeLock")?p._sizeLock:pageSizeLock(key));
- const gap=8, scale=Math.min(1,grid.clientWidth/Math.max(1,width)), row=(height-gap*(rows-1))/rows*scale;
- grid.style.gridTemplateColumns=`repeat(${cols},minmax(0,1fr))`;grid.style.gridAutoRows=`${Math.max(1,row)}px`;
- host.insertBefore(el('p',`${(Object.prototype.hasOwnProperty.call(p,"_sizeLock")?p._sizeLock:pageSizeLock(key))?"Locked":"Appearance"} preset: ${['XXS','XS','S','M','L','XL'][size]} · ${cols} columns × ${rows} rows per screen`),grid);
+ let {cols,rows,size}=boardDimensions(width,height,key,Object.prototype.hasOwnProperty.call(p,"_sizeLock")?p._sizeLock:pageSizeLock(key));
+ const gap=8, scale=Math.min(1,(grid.clientWidth||width)/Math.max(1,width)), row=(height-gap*(rows-1))/rows*scale;
+ grid.style.gridTemplateColumns=`repeat(${cols},minmax(0,1fr))`;grid.style.gridAutoRows=`${Math.max(48,row)}px`;
+ const presetInfo=el('p',`${(Object.prototype.hasOwnProperty.call(p,"_sizeLock")?p._sizeLock:pageSizeLock(key))?"Locked":"Appearance"} preset: ${['XXS','XS','S','M','L','XL'][size]} · ${cols} columns × ${rows} rows per screen`);host.insertBefore(presetInfo,grid);
  let placements=[];
  function place(){grid.querySelectorAll('.empty-slot').forEach(x=>x.remove());const tiles=Array.from(grid.querySelectorAll('.layout-tile'));tiles.forEach((t,i)=>{t.dataset.position=JSON.stringify(layout.positions?.[ids[i]]||null)});const groups=packBoard(tiles,cols,rows);placements=[];groups.forEach((group,n)=>{const used=new Set();group.forEach(({i,x,y,w,h})=>{placements[i]={x,y,n,w,h};tiles[i].style.gridColumn=`${x+1} / span ${w}`;tiles[i].style.gridRow=`${n*rows+y+1} / span ${h}`;for(let dy=0;dy<h;dy++)for(let dx=0;dx<w;dx++)used.add((y+dy)*cols+x+dx);});for(let y=0;y<rows;y++)for(let x=0;x<cols;x++)if(!used.has(y*cols+x)){const slot=el('div');slot.className='empty-slot';slot.setAttribute('aria-hidden','true');slot.style.gridColumn=String(x+1);slot.style.gridRow=String(n*rows+y+1);grid.append(slot);}});}
  function fits(i,x,y,n,w,h){return x>=0&&y>=0&&x+w<=cols&&y+h<=rows&&!placements.some((q,j)=>j!==i&&q.n===n&&x<q.x+q.w&&x+w>q.x&&y<q.y+q.h&&y+h>q.y);}
@@ -68,7 +68,21 @@ function editorLayout(p,host,key=p.defaultName||'custom:'+p.id,onCommit=null){
   handle.onkeydown=e=>{const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(!d)return;e.preventDefault();const q=placements[i];moveTo(i,q.x+d[0],q.y+d[1],q.n);};
  }
  place();
- const observer=new ResizeObserver(()=>{if(!grid.isConnected){observer.disconnect();return;}if(grid.classList.contains("resizing"))return;if(Math.abs(main.clientWidth-parseFloat(getComputedStyle(main).paddingLeft)-parseFloat(getComputedStyle(main).paddingRight)-width)>1||Math.abs(main.clientHeight-parseFloat(getComputedStyle(main).paddingTop)-3-height)>1){observer.disconnect();editorLayout(p,host,key,onCommit);}});observer.observe(main);
+ let lastMetrics='';
+ function refreshGeometry(){
+  if(!grid.isConnected||grid.classList.contains('resizing')||grid.querySelector('.moving'))return;
+  const css=getComputedStyle(main),w=main.clientWidth-(parseFloat(css.paddingLeft)||0)-(parseFloat(css.paddingRight)||0),h=main.clientHeight-(parseFloat(css.paddingTop)||0)-3,gw=grid.clientWidth;
+  if(w<=0||h<=0||gw<=0)return;
+  const lock=Object.prototype.hasOwnProperty.call(p,'_sizeLock')?p._sizeLock:pageSizeLock(key);
+  const next=boardDimensions(w,h,key,lock),rh=Math.max(48,(h-gap*(next.rows-1))/next.rows*Math.min(1,gw/w));
+  const metrics=[next.cols,next.rows,Math.round(rh*10)].join(':');if(metrics===lastMetrics)return;lastMetrics=metrics;
+  ({cols,rows,size}=next);grid.style.gridTemplateColumns=`repeat(${cols},minmax(0,1fr))`;grid.style.gridAutoRows=`${rh}px`;
+  presetInfo.textContent=`${lock?'Locked':'Appearance'} preset: ${['XXS','XS','S','M','L','XL'][size]} · ${cols} columns × ${rows} rows per screen`;place();
+ }
+ const observer=new ResizeObserver(()=>{if(!grid.isConnected){observer.disconnect();return;}refreshGeometry();});observer.observe(main);observer.observe(grid);
+ requestAnimationFrame(()=>{refreshGeometry();requestAnimationFrame(refreshGeometry);});
+ for(const delay of [100,300,700])setTimeout(refreshGeometry,delay);
+
 }
 function editorRemoveLayout(p,index){const l=p._layout;if(!l)return;const n=(p.defaultName?vocabulary[p.defaultName].length:0)+index;const remap=k=>String(Number(k)-(Number(k)>n?1:0));l.order=l.order.filter(k=>Number(k)!==n).map(remap);l.positions=Object.fromEntries(Object.entries(l.positions||{}).filter(([k])=>Number(k)!==n).map(([k,v])=>[remap(k),v]));l.spans=Object.fromEntries(Object.entries(l.spans||{}).filter(([k])=>Number(k)!==n).map(([k,v])=>[remap(k),v]));}
 

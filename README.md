@@ -249,3 +249,15 @@ Removed Lava Lamp from A Little Joy. Magic Touch and all other activities remain
 ### v0.3.68
 - Renamed A Little Joy to Activities and moved Info to the final Settings tab.
 - Placed Pages & Buttons before Voice.
+
+### v0.3.69
+- Added optional Happy Xylophone: C4–C5 chromatic octave, 13 notes, touch slides and polyphonic synthesized tones. Enable Activity sounds to hear notes.
+
+### v0.3.70
+- Aligned chromatic xylophone accidentals between their neighboring natural notes in groups of two and three; all 13 bars use a continuous rainbow palette.
+
+### v0.3.71
+- Display E♭ above D♯ and B♭ above A♯ on Happy Xylophone.
+
+### v0.3.72
+- Recalculate editor grid geometry after attachment and viewport settling; observe both main and grid dimensions. Preserve saved placements and spans.
