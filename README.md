@@ -241,3 +241,6 @@ Dancing Chitty uses the full available activity area with a compact top title an
 
 ### v0.3.66
 Visual sketch controls, short activity instructions, varied magic colors and dispersal, and deformable, splitting lava.
+
+### v0.3.67
+Removed Lava Lamp from A Little Joy. Magic Touch and all other activities remain available.
