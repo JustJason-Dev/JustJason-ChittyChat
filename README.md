@@ -292,3 +292,12 @@ Pop It: reclaimed surrounding frame space, removed clipping and eliminated the p
 
 ### 0.3.82
 - Custom pages use expandable cards with button counts, grouped appearance and layout controls, and separated deletion actions.
+
+### 0.3.83
+- Renamed Pop It Fidget to Bubblewrap Fidget. Existing activity preferences and behavior are unchanged.
+
+### 0.3.84
+- Renamed Bubblewrap Fidget to Popping Fidget; activity ID, preferences and behavior are unchanged.
+
+### 0.3.85
+- Renamed Bubble Break to Soap Bubble Pop, Rainbow Room to Rainbow Splash, and Magic Touch to Magic Trails. Activity IDs, saved preferences and behavior are unchanged.
