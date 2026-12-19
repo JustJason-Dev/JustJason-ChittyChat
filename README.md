@@ -314,3 +314,6 @@ Consolidated Backup into Profiles. Individual and collection JSON file export/im
 
 ### v0.3.89
 Consolidated profile transfers into Import and Export flows with profile selection, all-profile backups, file and JSON clipboard options, and confirmation for replacement.
+
+### v0.3.90
+- All-profile imports require typing `REPLACE ALL PROFILES` exactly after JSON validation, for both file and pasted JSON imports. Cancelling or entering a different phrase leaves existing profiles unchanged.
