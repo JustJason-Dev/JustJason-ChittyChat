@@ -1,4 +1,4 @@
-# ChittyChat v0.3.43
+# ChittyChat v0.3.46
 Your voice. Your way. — JustJason Designs
 
 Early AAC prototype. Open this folder in VS Code, right-click index.html and choose Open with Live Server. No build step or dependencies. For GitHub Pages, upload the contents of this folder to a repository, then Settings > Pages > Deploy from a branch > main > / (root). On iPhone open the published URL in Safari and use Share > Add to Home Screen. On Android use Chrome's Install app or Add to Home screen option if available.
@@ -171,3 +171,12 @@ Custom and default buttons share drag-to-resize handles in the page editor. Arro
 
 ## v0.3.43
 - Layout editor uses the selected Appearance preset and shared screen packing.
+
+## v0.3.44
+- Optional per-page button size locks for default and custom communication boards, including Body. Locked presets remain responsive to screen dimensions and individual resizing remains available. Unlock to follow Appearance again. Locks are included in saved settings and backups.
+
+## v0.3.45
+- Per-page button size preset selector for default communication grids and custom pages; selecting a preset locks it, and selecting global unlocks it.
+
+## v0.3.46
+- Equal-size Settings navigation tiles, including Pages & buttons.
