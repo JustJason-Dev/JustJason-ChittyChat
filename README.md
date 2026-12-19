@@ -307,3 +307,7 @@ Optional local profiles in Settings. Existing settings become My Profile. Create
 
 ### 0.3.87
 Consolidated Backup into Profiles. Individual and collection JSON file export/import and copy/paste, legacy backup import, and persistent storage request. Collection restore replaces all profiles after confirmation.
+
+
+### v0.3.88
+- Saved profiles now appear above creation, import and backup controls in Settings.
