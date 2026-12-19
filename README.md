@@ -317,3 +317,6 @@ Consolidated profile transfers into Import and Export flows with profile selecti
 
 ### v0.3.90
 - All-profile imports require typing `REPLACE ALL PROFILES` exactly after JSON validation, for both file and pasted JSON imports. Cancelling or entering a different phrase leaves existing profiles unchanged.
+
+### v0.3.91
+- Compact JSON for individual and all-profile file and clipboard exports. Existing formatted and compact JSON imports remain supported.
