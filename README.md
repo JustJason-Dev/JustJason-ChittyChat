@@ -270,3 +270,7 @@ Removed Lava Lamp from A Little Joy. Magic Touch and all other activities remain
 
 ### 0.3.75
 - Added Letters & Numbers, a toggleable default communication page with 36 locked, movable and resizable character buttons. Uses existing speech settings and pagination; characters remain visible in every display mode.
+
+### 0.3.76
+- Letters & Numbers speaks lowercase letter input to avoid capital announcements; uppercase visual labels remain.
+- Dedicated top arrow cycles character subpages; main navigation moves between communication pages.
