@@ -280,3 +280,9 @@ Removed Lava Lamp from A Little Joy. Magic Touch and all other activities remain
 
 ### v0.3.78
 - Pop It measures the actual activity stage, fits 48 circular bubbles with 10px clearance on every edge, and recalculates on resize without resetting popped states.
+
+### v0.3.79
+- Pop It uses explicit grid dimensions and 24px clearance on each edge; preserves circular bubbles and rotation behavior.
+
+### v0.3.80
+Pop It: reclaimed surrounding frame space, removed clipping and eliminated the previous 24px sizing inset; circular responsive grid and popped states retained.

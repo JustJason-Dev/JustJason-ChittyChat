@@ -277,3 +277,16 @@ main.settings .settings-tabs button span:last-child{display:flex;align-items:cen
 
 /* Characters remain visible in every communication display mode. */
 .board .character-label {font-size:calc(var(--font, 22px) * 1.65);font-weight:800;line-height:1.1;}
+
+/* Pop It: explicit centered grid with clearance for outer edges. */
+.joy-stage.joy-popit{flex-direction:column;box-sizing:border-box;overflow:visible;align-self:stretch;max-width:100%;gap:0}
+.joy-pop-grid{box-sizing:border-box;padding:0;border:0;align-self:center;flex:0 0 auto;overflow:visible;justify-items:center;align-items:center}
+.joy-popit .joy-pop-cell{display:block;flex:none;outline-offset:2px}
+
+/* Pop It only: reclaim frame padding, not bubble diameter. */
+main[class="joy:popit"]{padding:0 2px;overflow:visible}
+main[class="joy:popit"] .joy-area{padding:0;gap:0;overflow:visible}
+main[class="joy:popit"] .joy-stage.joy-popit{overflow:visible;isolation:auto;clip-path:none;border-radius:0;margin:0;max-width:none}
+main[class="joy:popit"] .joy-pop-grid{overflow:visible;clip-path:none}
+main[class="joy:popit"] .joy-instruction{margin:0 4px 2px}
+main[class="joy:popit"] .joy-area>button{min-height:44px;padding:4px 8px;margin:2px 6px 0}
