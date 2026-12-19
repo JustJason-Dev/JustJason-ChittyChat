@@ -301,3 +301,9 @@ Pop It: reclaimed surrounding frame space, removed clipping and eliminated the p
 
 ### 0.3.85
 - Renamed Bubble Break to Soap Bubble Pop, Rainbow Room to Rainbow Splash, and Magic Touch to Magic Trails. Activity IDs, saved preferences and behavior are unchanged.
+
+### 0.3.86 — Communication profiles
+Optional local profiles in Settings. Existing settings become My Profile. Create, switch, duplicate, rename, export/import and delete profiles; optional picture and startup preference. Existing Backup exports the active profile only. Export each profile separately for external recovery. Profiles share the existing redundant local/IndexedDB storage and are not encrypted or access-isolated. Reset affects the active profile only.
+
+### 0.3.87
+Consolidated Backup into Profiles. Individual and collection JSON file export/import and copy/paste, legacy backup import, and persistent storage request. Collection restore replaces all profiles after confirmation.

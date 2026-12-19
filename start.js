@@ -1,1 +1,1 @@
-restoreStorage().then(()=>render());
+restoreStorage().then(()=>{initProfiles();render();});
