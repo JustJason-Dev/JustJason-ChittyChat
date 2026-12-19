@@ -320,3 +320,7 @@ Consolidated profile transfers into Import and Export flows with profile selecti
 
 ### v0.3.91
 - Compact JSON for individual and all-profile file and clipboard exports. Existing formatted and compact JSON imports remain supported.
+
+
+### v0.3.92
+- Added the December 19, 2026 Personalization & Play Update announcement to the Info tab.
