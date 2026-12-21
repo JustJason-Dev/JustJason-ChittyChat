@@ -312,3 +312,15 @@ main[class="joy:popit"] .joy-area>button{min-height:44px;padding:4px 8px;margin:
 .profile-card summary strong{flex:1;overflow-wrap:anywhere}.profile-card summary:after{content:'▾'}.profile-card[open] summary:after{content:'▴'}
 .profile-avatar{width:48px;height:48px;flex:none;display:grid;place-items:center;border-radius:50%;background:var(--accent);color:var(--on);overflow:hidden;font-size:24px}.profile-avatar img{width:100%;height:100%;object-fit:cover}
 .profile-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}.profile-actions button{min-height:44px;overflow-wrap:anywhere}
+
+/* Keep the sticky page editor toolbar above its scrolling content. */
+main.settings > .editor-bar { z-index: 20; isolation: isolate; background: var(--bg); border-radius: 0; }
+main.settings > .editor-bar + .panel { position: relative; z-index: 0; isolation: isolate; }
+main.settings > .editor-bar + .panel .editor-move-grid { isolation: isolate; }
+
+/* Prevent accidental selection and gesture zoom; preserve settings scrolling and editable text. */
+html,body{touch-action:pan-x pan-y;overscroll-behavior:none}
+body,body *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,textarea,[contenteditable]:not([contenteditable="false"]),[contenteditable]:not([contenteditable="false"]) *{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+main:not(.settings){touch-action:pan-y}main.settings{touch-action:pan-y}nav,nav button,#alert-button{touch-action:pan-x pan-y}
+.joy-area h2,.joy-instruction{touch-action:pan-y;min-height:24px}

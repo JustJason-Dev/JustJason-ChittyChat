@@ -324,3 +324,14 @@ Consolidated profile transfers into Import and Export flows with profile selecti
 
 ### v0.3.92
 - Added the December 19, 2026 Personalization & Play Update announcement to the Info tab.
+
+### v0.3.93
+- Fixed page editor toolbar stacking and clipped drag previews below the toolbar to prevent overlap with Cancel and Save.
+
+### v0.3.94
+- Optional swipe navigation and hide Next/Back controls in Accessibility. Swipe on activity titles/instructions to preserve play gestures.
+- Disable accidental text selection and browser gesture zoom where supported; editable fields retain selection.
+- Activity sounds and animations default on for new profiles; saved preferences remain intact.
+
+### v0.3.95
+- Soap Bubble Pop: bubbles grow in place at random positions before gently drifting. Reduced-motion mode displays full-size stationary bubbles.
