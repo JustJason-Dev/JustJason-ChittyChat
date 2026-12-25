@@ -344,3 +344,6 @@ Consolidated profile transfers into Import and Export flows with profile selecti
 
 ### v0.3.98 — Visual Refresh
 Four profile-specific visual styles (Classic, Soft Touch, Glass, Bold), optional interface motion, dimensional controls and theme-aware surfaces. Existing profiles retain Classic; newly created profiles use Soft Touch. High contrast theme remains unmodified by decorative treatments.
+
+### 0.3.99 — Visual style refinement
+Compact style picker with selection checkmark; stronger sculpted, glass and bold finishes. Existing scrolling and profile settings unchanged.
