@@ -347,3 +347,6 @@ Four profile-specific visual styles (Classic, Soft Touch, Glass, Bold), optional
 
 ### 0.3.99 — Visual style refinement
 Compact style picker with selection checkmark; stronger sculpted, glass and bold finishes. Existing scrolling and profile settings unchanged.
+
+### 0.4.0
+- More visible optional interface motion: button compression and rebound, page transitions and expanding sections. Respects reduced motion; activity animation preferences are unchanged.
